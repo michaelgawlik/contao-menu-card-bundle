@@ -13,28 +13,29 @@
                     </div>
                 {% endif %}
 
-                {% block item_content %}
+                <div class="menu-card-list__content">
+                    {% block item_content %}
+                        {% if card.valid_from or card.valid_until %}
+                            <p class="menu-card-list__validity">
+                                {% if card.valid_from %}<span class="menu-card-list__valid-from">{{ card.valid_from }}</span>{% endif %}
+                                {% if card.valid_from and card.valid_until %} – {% endif %}
+                                {% if card.valid_until %}<span class="menu-card-list__valid-until">{{ card.valid_until }}</span>{% endif %}
+                            </p>
+                        {% endif %}
 
-                <h3 class="menu-card-list__title">{{ card.title }}</h3>
+                        <h3 class="menu-card-list__title">{{ card.title }}</h3>
 
-                {% if card.valid_from or card.valid_until %}
-                    <p class="menu-card-list__validity">
-                        {% if card.valid_from %}<span class="menu-card-list__valid-from">{{ card.valid_from }}</span>{% endif %}
-                        {% if card.valid_from and card.valid_until %} – {% endif %}
-                        {% if card.valid_until %}<span class="menu-card-list__valid-until">{{ card.valid_until }}</span>{% endif %}
-                    </p>
-                {% endif %}
+                        {% if card.description %}
+                            <p class="menu-card-list__description">{{ card.description|nl2br }}</p>
+                        {% endif %}
 
-                {% if card.description %}
-                    <p class="menu-card-list__description">{{ card.description|nl2br }}</p>
-                {% endif %}
-
-                {% if card.url %}
-                    <p class="menu-card-list__more">
-                        <a href="{{ card.url }}" class="menu-card-list__link" title="{{ 'MSC.menuCardDetails'|trans }}: {{ card.title }}">{{ 'MSC.menuCardDetails'|trans }}</a>
-                    </p>
-                {% endif %}
-                {% endblock %}
+                        {% if card.url %}
+                            <p class="menu-card-list__more">
+                                <a href="{{ card.url }}" class="menu-card-list__link" title="{{ 'MSC.menuCardDetails'|trans }}: {{ card.title }}">{{ 'MSC.menuCardDetails'|trans }}</a>
+                            </p>
+                        {% endif %}
+                    {% endblock %}
+                </div>
             </li>
         {% endfor %}
     </ul>
