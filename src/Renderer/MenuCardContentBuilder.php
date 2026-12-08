@@ -13,9 +13,9 @@ use Doctrine\DBAL\Connection;
  * card type: categories, items (dishes/drinks), price variants, additives, allergens.
  * Shared by the content element and the frontend module.
  *
- * The display window of the content is "contentStart/contentStop" of the card; it is
- * independent of the teaser window ("start/stop"). Categories and items are shown
- * when they are published.
+ * The content has its own publication state and display window on the card
+ * ("contentPublished", "contentStart/contentStop"), independent of the teaser
+ * ("published", "start/stop"). Categories and items are shown when they are published.
  */
 class MenuCardContentBuilder
 {
@@ -39,7 +39,7 @@ class MenuCardContentBuilder
         $language = $this->translations->normalize($locale);
 
         $cardRows = $this->connection->fetchAllAssociative(
-            'SELECT * FROM tl_menu_card WHERE type = ? AND published = 1 ORDER BY sorting, id',
+            'SELECT * FROM tl_menu_card WHERE type = ? AND contentPublished = 1 ORDER BY sorting, id',
             [$cardTypeId],
         );
 
