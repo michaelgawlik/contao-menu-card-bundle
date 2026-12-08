@@ -10,4 +10,4 @@ $GLOBALS['TL_LANG']['MOD']['menu_allergen'] = ['Allergens', 'Manage allergens'];
 // Frontend modules
 $GLOBALS['TL_LANG']['FMD']['menu_card'] = 'Menu cards';
 $GLOBALS['TL_LANG']['FMD']['menu_card_list'] = ['Card list', 'List of the published menu cards of one card type'];
-$GLOBALS['TL_LANG']['FMD']['menu_card_content'] = ['Card content', 'Dishes and drinks of the published menu cards of a card type'];
+$GLOBALS['TL_LANG']['FMD']['menu_card_content'] = ['Card content', 'Dishes and drinks of one selected menu card'];

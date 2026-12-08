@@ -9,8 +9,8 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * Builds the template data for the full content of the published menu cards of one
- * card type: categories, items (dishes/drinks), price variants, additives, allergens.
+ * Builds the template data for the full content of one selected menu card:
+ * categories, items (dishes/drinks), price variants, additives, allergens.
  * Shared by the content element and the frontend module.
  *
  * The content has its own publication state and display window on the card
@@ -29,9 +29,9 @@ class MenuCardContentBuilder
     /**
      * @return array{cards: list<array<string, mixed>>, max_age: int|null, tags: list<string>}
      */
-    public function build(int $cardTypeId, string $locale, mixed $imageSize = null): array
+    public function build(int $cardId, string $locale, mixed $imageSize = null): array
     {
-        if ($cardTypeId < 1) {
+        if ($cardId < 1) {
             return ['cards' => [], 'max_age' => null, 'tags' => []];
         }
 
@@ -39,8 +39,8 @@ class MenuCardContentBuilder
         $language = $this->translations->normalize($locale);
 
         $cardRows = $this->connection->fetchAllAssociative(
-            'SELECT * FROM tl_menu_card WHERE type = ? AND contentPublished = 1 ORDER BY sorting, id',
-            [$cardTypeId],
+            'SELECT * FROM tl_menu_card WHERE id = ? AND contentPublished = 1',
+            [$cardId],
         );
 
         ['visible' => $cardRows, 'change_at' => $changeAt] = DisplayWindow::filter($cardRows, 'contentStart', 'contentStop', $realNow);

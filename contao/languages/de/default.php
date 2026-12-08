@@ -3,7 +3,7 @@
 // Content elements
 $GLOBALS['TL_LANG']['CTE']['menu_card'] = 'Speisekarten';
 $GLOBALS['TL_LANG']['CTE']['menu_card_list'] = ['Kartenliste', 'Liste der veröffentlichten Speisekarten einer Kartenart'];
-$GLOBALS['TL_LANG']['CTE']['menu_card_content'] = ['Karteninhalt', 'Speisen und Getränke der veröffentlichten Speisekarten einer Kartenart'];
+$GLOBALS['TL_LANG']['CTE']['menu_card_content'] = ['Karteninhalt', 'Speisen und Getränke einer ausgewählten Speisekarte'];
 
 // Frontend
 $GLOBALS['TL_LANG']['MSC']['menuCardDetails'] = 'Details ansehen';

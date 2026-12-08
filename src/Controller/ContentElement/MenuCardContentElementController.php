@@ -23,7 +23,7 @@ class MenuCardContentElementController extends AbstractContentElementController
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
         $result = $this->builder->build(
-            (int) $model->menuCardType,
+            (int) $model->menuCard,
             $request->getLocale(),
             $model->size,
         );

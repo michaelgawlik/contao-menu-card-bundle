@@ -10,4 +10,4 @@ $GLOBALS['TL_LANG']['MOD']['menu_allergen'] = ['Allergene', 'Allergene verwalten
 // Frontend modules
 $GLOBALS['TL_LANG']['FMD']['menu_card'] = 'Speisekarten';
 $GLOBALS['TL_LANG']['FMD']['menu_card_list'] = ['Kartenliste', 'Liste der veröffentlichten Speisekarten einer Kartenart'];
-$GLOBALS['TL_LANG']['FMD']['menu_card_content'] = ['Karteninhalt', 'Speisen und Getränke der veröffentlichten Speisekarten einer Kartenart'];
+$GLOBALS['TL_LANG']['FMD']['menu_card_content'] = ['Karteninhalt', 'Speisen und Getränke einer ausgewählten Speisekarte'];

@@ -23,7 +23,7 @@ class MenuCardContentModuleController extends AbstractFrontendModuleController
     protected function getResponse(FragmentTemplate $template, ModuleModel $model, Request $request): Response
     {
         $result = $this->builder->build(
-            (int) $model->menuCardType,
+            (int) $model->menuCard,
             $request->getLocale(),
             $model->imgSize,
         );
