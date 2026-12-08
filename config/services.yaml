@@ -19,8 +19,19 @@ services:
             - '../src/Dca/'
             - '../src/MenuCardBundle.php'
 
+    DiamondsNetwork\MenuCardBundle\Renderer\TranslationLoader:
+        arguments:
+            $connection: '@database_connection'
+            $defaultLanguage: '%menu_card.default_language%'
+
+    DiamondsNetwork\MenuCardBundle\Renderer\FigureFactory:
+        arguments:
+            $studio: '@contao.image.studio'
+
     DiamondsNetwork\MenuCardBundle\Renderer\MenuCardListBuilder:
         arguments:
             $connection: '@database_connection'
-            $studio: '@contao.image.studio'
-            $defaultLanguage: '%menu_card.default_language%'
+
+    DiamondsNetwork\MenuCardBundle\Renderer\MenuCardContentBuilder:
+        arguments:
+            $connection: '@database_connection'

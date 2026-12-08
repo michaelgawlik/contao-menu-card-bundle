@@ -69,7 +69,7 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
     ],
 
     'palettes' => [
-        'default' => '{title_legend},title,alias,description;{type_legend},type;{image_legend},singleSRC;{validity_legend},validFrom,validUntil;{link_legend},linkUrl,linkText;{publish_legend},published,start,stop;{sorting_legend},sorting',
+        'default' => '{title_legend},title,alias,description;{type_legend},type;{image_legend},singleSRC;{validity_legend},validFrom,validUntil;{link_legend},linkUrl,linkText;{publish_legend},published;{teaser_legend},start,stop;{content_legend},contentStart,contentStop;{sorting_legend},sorting',
     ],
 
     'fields' => [
@@ -148,12 +148,24 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
             'eval'      => ['doNotCopy' => true],
             'sql'       => ['type' => 'boolean', 'default' => false],
         ],
+        // Teaser window (card list / culinary calendar)
         'start' => [
             'inputType' => 'text',
             'eval'      => ['rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql'       => ['type' => 'string', 'length' => 10, 'default' => ''],
         ],
         'stop' => [
+            'inputType' => 'text',
+            'eval'      => ['rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'sql'       => ['type' => 'string', 'length' => 10, 'default' => ''],
+        ],
+        // Content window: whole card with categories, items and prices (card content element/module)
+        'contentStart' => [
+            'inputType' => 'text',
+            'eval'      => ['rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'sql'       => ['type' => 'string', 'length' => 10, 'default' => ''],
+        ],
+        'contentStop' => [
             'inputType' => 'text',
             'eval'      => ['rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql'       => ['type' => 'string', 'length' => 10, 'default' => ''],

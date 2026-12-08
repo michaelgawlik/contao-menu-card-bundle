@@ -8,6 +8,7 @@ use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
+use DiamondsNetwork\MenuCardBundle\Renderer\DisplayWindow;
 use DiamondsNetwork\MenuCardBundle\Renderer\MenuCardListBuilder;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -34,7 +35,7 @@ class MenuCardListElementController extends AbstractContentElementController
         $response = $template->getResponse();
 
         $this->addSharedMaxAgeToResponse($response, $model);
-        MenuCardListBuilder::limitSharedMaxAge($response, $result['max_age']);
+        DisplayWindow::limitSharedMaxAge($response, $result['max_age']);
 
         return $response;
     }

@@ -1,0 +1,115 @@
+{% trans_default_domain 'contao_default' %}
+{% use '@Contao/component/_figure.html.twig' %}
+
+{# Shared by content_element/menu_card_content and frontend_module/menu_card_content.
+   Override this file in your project's templates/component/ folder to restyle both. #}
+{% if cards %}
+    <div class="menu-card-content">
+        {% for card in cards %}
+            <section class="menu-card"{% if card.alias %} id="{{ card.alias }}"{% endif %}>
+                {% block card_header %}
+                    <header class="menu-card__header">
+                        {% if card.figure %}
+                            <div class="menu-card__image">
+                                {% with {figure: card.figure} %}{{ block('figure_component') }}{% endwith %}
+                            </div>
+                        {% endif %}
+
+                        {% if card.valid_from or card.valid_until %}
+                            <p class="menu-card__validity">
+                                {% if card.valid_from %}<span class="menu-card__valid-from">{{ card.valid_from }}</span>{% endif %}
+                                {% if card.valid_from and card.valid_until %} – {% endif %}
+                                {% if card.valid_until %}<span class="menu-card__valid-until">{{ card.valid_until }}</span>{% endif %}
+                            </p>
+                        {% endif %}
+
+                        <h2 class="menu-card__title">{{ card.title }}</h2>
+
+                        {% if card.description %}
+                            <p class="menu-card__description">{{ card.description|nl2br }}</p>
+                        {% endif %}
+                    </header>
+                {% endblock %}
+
+                {% for category in card.categories %}
+                    <div class="menu-category">
+                        {% block category_header %}
+                            <h3 class="menu-category__title">{{ category.title }}</h3>
+
+                            {% if category.figure %}
+                                <div class="menu-category__image">
+                                    {% with {figure: category.figure} %}{{ block('figure_component') }}{% endwith %}
+                                </div>
+                            {% endif %}
+
+                            {% if category.description %}
+                                <p class="menu-category__description">{{ category.description|nl2br }}</p>
+                            {% endif %}
+                        {% endblock %}
+
+                        {% if category.items %}
+                            <ul class="menu-items">
+                                {% for item in category.items %}
+                                    <li class="menu-item{% if item.vegan %} menu-item--vegan{% elseif item.vegetarian %} menu-item--vegetarian{% endif %}">
+                                        {% block item %}
+                                            <div class="menu-item__head">
+                                                <h4 class="menu-item__title">
+                                                    {{- item.title -}}
+                                                    {% if item.marks %}<sup class="menu-item__marks">{{ item.marks|join(',') }}</sup>{% endif %}
+                                                    {% if item.vegan %}
+                                                        {% block diet_vegan %}<span class="menu-item__diet menu-item__diet--vegan" title="{{ 'MSC.menuVegan'|trans }}"><svg viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="{{ 'MSC.menuVegan'|trans }}"><path d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18z" fill="currentColor"/><text x="12" y="17" text-anchor="middle" font-size="9" font-weight="700" font-family="sans-serif" fill="#fff">V</text></svg></span>{% endblock %}
+                                                    {% elseif item.vegetarian %}
+                                                        {% block diet_vegetarian %}<span class="menu-item__diet menu-item__diet--vegetarian" title="{{ 'MSC.menuVegetarian'|trans }}"><svg viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="{{ 'MSC.menuVegetarian'|trans }}"><path d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18z" fill="currentColor"/></svg></span>{% endblock %}
+                                                    {% endif %}
+                                                </h4>
+
+                                                {% if item.prices %}
+                                                    <p class="menu-item__prices">
+                                                        {% for price in item.prices %}
+                                                            <span class="menu-item__price">
+                                                                {% if price.label %}<span class="menu-item__price-label">{{ price.label }}</span> {% endif %}
+                                                                <span class="menu-item__price-value">{{ price.formatted }}</span>
+                                                            </span>
+                                                        {% endfor %}
+                                                    </p>
+                                                {% endif %}
+                                            </div>
+
+                                            {% if item.description %}
+                                                <p class="menu-item__description">{{ item.description|nl2br }}</p>
+                                            {% endif %}
+                                        {% endblock %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                {% block card_legend %}
+                    {% if card.additives or card.allergens %}
+                        <footer class="menu-card__legend">
+                            {% if card.additives %}
+                                <dl class="menu-legend menu-legend--additives">
+                                    <dt>{{ 'MSC.menuAdditives'|trans }}</dt>
+                                    {% for additive in card.additives %}
+                                        <dd><span class="menu-legend__key">{{ additive.key }}</span> {{ additive.title }}</dd>
+                                    {% endfor %}
+                                </dl>
+                            {% endif %}
+
+                            {% if card.allergens %}
+                                <dl class="menu-legend menu-legend--allergens">
+                                    <dt>{{ 'MSC.menuAllergens'|trans }}</dt>
+                                    {% for allergen in card.allergens %}
+                                        <dd><span class="menu-legend__key">{{ allergen.key }}</span> {{ allergen.title }}</dd>
+                                    {% endfor %}
+                                </dl>
+                            {% endif %}
+                        </footer>
+                    {% endif %}
+                {% endblock %}
+            </section>
+        {% endfor %}
+    </div>
+{% endif %}

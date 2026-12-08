@@ -8,6 +8,7 @@ use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\ModuleModel;
+use DiamondsNetwork\MenuCardBundle\Renderer\DisplayWindow;
 use DiamondsNetwork\MenuCardBundle\Renderer\MenuCardListBuilder;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,7 +34,7 @@ class MenuCardListModuleController extends AbstractFrontendModuleController
 
         $response = $template->getResponse();
 
-        MenuCardListBuilder::limitSharedMaxAge($response, $result['max_age']);
+        DisplayWindow::limitSharedMaxAge($response, $result['max_age']);
 
         return $response;
     }

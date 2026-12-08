@@ -5,7 +5,9 @@ $GLOBALS['TL_LANG']['tl_menu_card']['type_legend'] = 'Art';
 $GLOBALS['TL_LANG']['tl_menu_card']['image_legend'] = 'Titelbild';
 $GLOBALS['TL_LANG']['tl_menu_card']['validity_legend'] = 'Gültigkeit (Anzeigetext)';
 $GLOBALS['TL_LANG']['tl_menu_card']['link_legend'] = 'Link';
-$GLOBALS['TL_LANG']['tl_menu_card']['publish_legend'] = 'Veröffentlichung und Anzeige im Teaser';
+$GLOBALS['TL_LANG']['tl_menu_card']['publish_legend'] = 'Veröffentlichung';
+$GLOBALS['TL_LANG']['tl_menu_card']['teaser_legend'] = 'Anzeige des Teasers (Kartenliste / kulinarischer Kalender)';
+$GLOBALS['TL_LANG']['tl_menu_card']['content_legend'] = 'Anzeige des Karteninhalts (Details, Speisen und Getränke)';
 $GLOBALS['TL_LANG']['tl_menu_card']['sorting_legend'] = 'Sortierung';
 
 $GLOBALS['TL_LANG']['tl_menu_card']['title'] = ['Titel', 'z.B. "Frühjahr-Sommer 2027" (Standardsprache Deutsch)'];
@@ -20,6 +22,8 @@ $GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Teaser anzeigen ab', 'Die Karte
 $GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Teaser anzeigen bis', 'Die Karte nur bis zu diesem Zeitpunkt im Teaser (Kartenliste) anzeigen. Die Speisen sind davon nicht betroffen.'];
 $GLOBALS['TL_LANG']['tl_menu_card']['linkUrl'] = ['Linkziel', 'Frei wählbares Ziel des Links im Teaser: Seite, Artikel, Datei oder externe Adresse.'];
 $GLOBALS['TL_LANG']['tl_menu_card']['linkText'] = ['Linktext', 'Text des Links im Teaser. Ohne Eingabe wird „Details ansehen“ verwendet.'];
+$GLOBALS['TL_LANG']['tl_menu_card']['contentStart'] = ['Karteninhalt anzeigen ab', 'Den Inhalt der Karte (Kategorien, Speisen, Getränke, Preise) erst ab diesem Zeitpunkt anzeigen. Unabhängig vom Teaser.'];
+$GLOBALS['TL_LANG']['tl_menu_card']['contentStop'] = ['Karteninhalt anzeigen bis', 'Den Inhalt der Karte (Kategorien, Speisen, Getränke, Preise) nur bis zu diesem Zeitpunkt anzeigen. Unabhängig vom Teaser.'];
 $GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sortierung', 'Reihenfolge innerhalb der Kartenart (aufsteigend)'];
 
 $GLOBALS['TL_LANG']['tl_menu_card']['edit'] = ['Bearbeiten', 'Karte ID %s bearbeiten'];
