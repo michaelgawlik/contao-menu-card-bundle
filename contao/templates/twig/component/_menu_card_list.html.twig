@@ -12,6 +12,8 @@
                         {% with {figure: card.figure} %}{{ block('figure_component') }}{% endwith %}
                     </div>
                 {% endif %}
+                
+                {% block item-content %}
 
                 <h3 class="menu-card-list__title">{{ card.title }}</h3>
 
@@ -32,6 +34,7 @@
                         <a href="{{ card.url }}" class="menu-card-list__link" title="{{ 'MSC.menuCardDetails'|trans }}: {{ card.title }}">{{ 'MSC.menuCardDetails'|trans }}</a>
                     </p>
                 {% endif %}
+                {% endblock %}
             </li>
         {% endfor %}
     </ul>
