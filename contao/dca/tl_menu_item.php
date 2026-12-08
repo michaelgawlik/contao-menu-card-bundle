@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Contao\DataContainer;
 use Contao\DC_Table;
-use DiamondsNetwork\MenuCardBundle\Dca\ItemChildRecordRenderer;
+use DiamondsNetwork\MenuCardBundle\Dca\ItemRecordLabel;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 
 $GLOBALS['TL_DCA']['tl_menu_item'] = [
@@ -26,15 +26,15 @@ $GLOBALS['TL_DCA']['tl_menu_item'] = [
     'list' => [
         'lazyLoadOperations' => false,
         'sorting' => [
-            'mode'                   => DataContainer::MODE_PARENT,
-            'fields'                 => ['sorting'],
-            'panelLayout'            => 'search,limit',
-            'headerFields'           => ['title'],
-            'child_record_callback'  => [ItemChildRecordRenderer::class, 'render'],
+            'mode'         => DataContainer::MODE_PARENT,
+            'fields'       => ['sorting'],
+            'panelLayout'  => 'search,limit',
+            'headerFields' => ['title'],
         ],
         'label' => [
-            'fields' => ['title'],
-            'format' => '%s',
+            'fields'         => ['title'],
+            'format'         => '%s',
+            'label_callback' => [ItemRecordLabel::class, 'render'],
         ],
         'operations' => [
             'edit' => [

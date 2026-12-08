@@ -5,23 +5,27 @@ declare(strict_types=1);
 namespace DiamondsNetwork\MenuCardBundle\Dca;
 
 use Contao\Database;
+use Contao\DataContainer;
 use Contao\StringUtil;
 
 /**
- * Renders one item row in the backend list: title (with additive/allergen
- * markers as superscript), all price variants on one line, description below
- * — instead of the bare default label.
+ * Backend list label of an item (label_callback of a parent-view table, Contao 5.7+):
+ * the label holds the title with the additive/allergen markers as superscript and all
+ * price variants on one line; the description goes into Contao's preview area below.
  */
-class ItemChildRecordRenderer
+class ItemRecordLabel
 {
-    public static function render(array $row): string
+    /**
+     * @return array{0: string, 1: string} [label, preview]
+     */
+    public static function render(array $row, string $label, DataContainer $dc, array $args = []): array
     {
         $title = self::escape((string) ($row['title'] ?? ''));
         $description = trim((string) ($row['description'] ?? ''));
         $markers = self::loadMarkers($row);
         $prices = self::loadPrices((int) $row['id']);
 
-        $html = '<div class="tl_content_left"><strong>'.$title.'</strong>';
+        $html = '<strong>'.$title.'</strong>';
 
         if ($markers !== '') {
             $html .= '<sup>'.self::escape($markers).'</sup>';
@@ -31,11 +35,9 @@ class ItemChildRecordRenderer
             $html .= '<br>'.$prices;
         }
 
-        if ($description !== '') {
-            $html .= '<br><small>'.self::escape($description).'</small>';
-        }
+        $preview = '' !== $description ? nl2br(self::escape($description)) : '';
 
-        return $html.'</div>';
+        return [$html, $preview];
     }
 
     private static function loadMarkers(array $row): string
