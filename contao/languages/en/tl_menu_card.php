@@ -3,6 +3,7 @@
 $GLOBALS['TL_LANG']['tl_menu_card']['title_legend'] = 'Title';
 $GLOBALS['TL_LANG']['tl_menu_card']['type_legend'] = 'Type';
 $GLOBALS['TL_LANG']['tl_menu_card']['image_legend'] = 'Cover image';
+$GLOBALS['TL_LANG']['tl_menu_card']['validity_legend'] = 'Validity (display text)';
 $GLOBALS['TL_LANG']['tl_menu_card']['publish_legend'] = 'Publication';
 $GLOBALS['TL_LANG']['tl_menu_card']['sorting_legend'] = 'Sorting';
 
@@ -12,8 +13,10 @@ $GLOBALS['TL_LANG']['tl_menu_card']['description'] = ['Description', 'Optional d
 $GLOBALS['TL_LANG']['tl_menu_card']['type'] = ['Type', 'Card type (manage under Menu cards → Card types)'];
 $GLOBALS['TL_LANG']['tl_menu_card']['singleSRC'] = ['Cover image', 'Optional cover image of this card'];
 $GLOBALS['TL_LANG']['tl_menu_card']['published'] = ['Published', 'Include card in web output and export'];
-$GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Valid from', 'Start of the validity period'];
-$GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Valid until', 'End of the validity period'];
+$GLOBALS['TL_LANG']['tl_menu_card']['validFrom'] = ['Valid from', 'Free text shown on the page, e.g. "from 1 March 2027" (does not affect visibility)'];
+$GLOBALS['TL_LANG']['tl_menu_card']['validUntil'] = ['Valid until', 'Free text shown on the page, e.g. "until 30 June 2027" (does not affect visibility)'];
+$GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Show from', 'Only show the card on the website from this point in time'];
+$GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Show until', 'Only show the card on the website until this point in time'];
 $GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sorting', 'Order among the cards (ascending)'];
 
 $GLOBALS['TL_LANG']['tl_menu_card']['edit'] = ['Edit', 'Edit card ID %s'];

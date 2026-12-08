@@ -66,7 +66,7 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
     ],
 
     'palettes' => [
-        'default' => '{title_legend},title,alias,description;{type_legend},type;{image_legend},singleSRC;{publish_legend},published,start,stop;{sorting_legend},sorting',
+        'default' => '{title_legend},title,alias,description;{type_legend},type;{image_legend},singleSRC;{validity_legend},validFrom,validUntil;{publish_legend},published,start,stop;{sorting_legend},sorting',
     ],
 
     'fields' => [
@@ -110,6 +110,20 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
             'eval'      => ['fieldType' => 'radio', 'filesOnly' => true, 'extensions' => 'jpg,jpeg,png,svg,webp', 'tl_class' => 'clr'],
             'sql'       => ['type' => 'binary', 'length' => 16, 'fixed' => true, 'notnull' => false],
         ],
+        // Free text shown on the page (e.g. "ab 1. März 2027"), NOT used for scheduling
+        'validFrom' => [
+            'search'    => true,
+            'inputType' => 'text',
+            'eval'      => ['maxlength' => 255, 'tl_class' => 'w50'],
+            'sql'       => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
+        'validUntil' => [
+            'search'    => true,
+            'inputType' => 'text',
+            'eval'      => ['maxlength' => 255, 'tl_class' => 'w50'],
+            'sql'       => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
+        // Standard Contao scheduled display: published + start/stop (date and time)
         'published' => [
             'toggle' => true,
             'filter' => true,
@@ -119,12 +133,12 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
         ],
         'start' => [
             'inputType' => 'text',
-            'eval'      => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'eval'      => ['rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql'       => ['type' => 'string', 'length' => 10, 'default' => ''],
         ],
         'stop' => [
             'inputType' => 'text',
-            'eval'      => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+            'eval'      => ['rgxp' => 'datim', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
             'sql'       => ['type' => 'string', 'length' => 10, 'default' => ''],
         ],
         'sorting' => [
