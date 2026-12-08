@@ -17,7 +17,7 @@ $GLOBALS['TL_LANG']['tl_menu_card']['validFrom'] = ['Gültig ab', 'Freitext zur 
 $GLOBALS['TL_LANG']['tl_menu_card']['validUntil'] = ['Gültig bis', 'Freitext zur Ausgabe auf der Seite, z.B. "bis 30. Juni 2027" (hat keinen Einfluss auf die Anzeige)'];
 $GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Anzeigen ab', 'Die Karte erst ab diesem Zeitpunkt auf der Webseite anzeigen'];
 $GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Anzeigen bis', 'Die Karte nur bis zu diesem Zeitpunkt auf der Webseite anzeigen'];
-$GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sortierung', 'Reihenfolge unter den Karten (aufsteigend)'];
+$GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sortierung', 'Reihenfolge innerhalb der Kartenart (aufsteigend)'];
 
 $GLOBALS['TL_LANG']['tl_menu_card']['edit'] = ['Bearbeiten', 'Karte ID %s bearbeiten'];
 $GLOBALS['TL_LANG']['tl_menu_card']['children'] = ['Kategorien', 'Kategorien von Karte ID %s bearbeiten'];

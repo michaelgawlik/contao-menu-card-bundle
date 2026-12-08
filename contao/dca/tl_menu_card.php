@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Contao\DataContainer;
 use Contao\DC_Table;
 use DiamondsNetwork\MenuCardBundle\Dca\AliasGenerator;
+use DiamondsNetwork\MenuCardBundle\Dca\CardRecordLabel;
 
 $GLOBALS['TL_DCA']['tl_menu_card'] = [
     'config' => [
@@ -25,14 +26,16 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
         'lazyLoadOperations' => false,
         'sorting' => [
             'mode'               => DataContainer::MODE_SORTED,
-            'fields'             => ['sorting'],
+            // Grouped by card type (header = type title), then by the manual "Sortierung" value
+            'fields'             => ['type', 'sorting'],
             'flag'               => DataContainer::SORT_ASC,
             'panelLayout'        => 'search,filter,limit',
             'defaultSearchField' => 'title',
         ],
         'label' => [
-            'fields' => ['title', 'type'],
-            'format' => '%s <span class="tl_gray">[%s]</span>',
+            'fields'         => ['title', 'validFrom', 'validUntil'],
+            'format'         => '%s',
+            'label_callback' => [CardRecordLabel::class, 'render'],
         ],
         'operations' => [
             'edit' => [
@@ -99,6 +102,7 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
         ],
         'type' => [
             'filter'     => true,
+            'flag'       => DataContainer::SORT_ASC,
             'inputType'  => 'select',
             'foreignKey' => 'tl_menu_card_type.title',
             'eval'       => ['mandatory' => true, 'includeBlankOption' => true, 'tl_class' => 'w50'],

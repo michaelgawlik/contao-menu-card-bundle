@@ -17,7 +17,7 @@ $GLOBALS['TL_LANG']['tl_menu_card']['validFrom'] = ['Valid from', 'Free text sho
 $GLOBALS['TL_LANG']['tl_menu_card']['validUntil'] = ['Valid until', 'Free text shown on the page, e.g. "until 30 June 2027" (does not affect visibility)'];
 $GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Show from', 'Only show the card on the website from this point in time'];
 $GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Show until', 'Only show the card on the website until this point in time'];
-$GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sorting', 'Order among the cards (ascending)'];
+$GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sorting', 'Order within the card type (ascending)'];
 
 $GLOBALS['TL_LANG']['tl_menu_card']['edit'] = ['Edit', 'Edit card ID %s'];
 $GLOBALS['TL_LANG']['tl_menu_card']['children'] = ['Categories', 'Edit categories of card ID %s'];
