@@ -24,7 +24,6 @@ class MenuCardListElementController extends AbstractContentElementController
         $result = $this->builder->build(
             (int) $model->menuCardType,
             $request->getLocale(),
-            (int) $model->jumpTo,
             $model->size,
         );
 

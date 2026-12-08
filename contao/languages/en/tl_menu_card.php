@@ -4,7 +4,8 @@ $GLOBALS['TL_LANG']['tl_menu_card']['title_legend'] = 'Title';
 $GLOBALS['TL_LANG']['tl_menu_card']['type_legend'] = 'Type';
 $GLOBALS['TL_LANG']['tl_menu_card']['image_legend'] = 'Cover image';
 $GLOBALS['TL_LANG']['tl_menu_card']['validity_legend'] = 'Validity (display text)';
-$GLOBALS['TL_LANG']['tl_menu_card']['publish_legend'] = 'Publication';
+$GLOBALS['TL_LANG']['tl_menu_card']['link_legend'] = 'Link';
+$GLOBALS['TL_LANG']['tl_menu_card']['publish_legend'] = 'Publication and teaser display';
 $GLOBALS['TL_LANG']['tl_menu_card']['sorting_legend'] = 'Sorting';
 
 $GLOBALS['TL_LANG']['tl_menu_card']['title'] = ['Title', 'e.g. "Spring-Summer 2027" (default language German)'];
@@ -15,8 +16,10 @@ $GLOBALS['TL_LANG']['tl_menu_card']['singleSRC'] = ['Cover image', 'Optional cov
 $GLOBALS['TL_LANG']['tl_menu_card']['published'] = ['Published', 'Include card in web output and export'];
 $GLOBALS['TL_LANG']['tl_menu_card']['validFrom'] = ['Valid from', 'Free text shown on the page, e.g. "from 1 March 2027" (does not affect visibility)'];
 $GLOBALS['TL_LANG']['tl_menu_card']['validUntil'] = ['Valid until', 'Free text shown on the page, e.g. "until 30 June 2027" (does not affect visibility)'];
-$GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Show from', 'Only show the card on the website from this point in time'];
-$GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Show until', 'Only show the card on the website until this point in time'];
+$GLOBALS['TL_LANG']['tl_menu_card']['start'] = ['Show teaser from', 'Only show the card in the teaser (card list) from this point in time. The dishes are not affected.'];
+$GLOBALS['TL_LANG']['tl_menu_card']['stop'] = ['Show teaser until', 'Only show the card in the teaser (card list) until this point in time. The dishes are not affected.'];
+$GLOBALS['TL_LANG']['tl_menu_card']['linkUrl'] = ['Link target', 'Freely selectable target of the teaser link: page, article, file or external address.'];
+$GLOBALS['TL_LANG']['tl_menu_card']['linkText'] = ['Link text', 'Text of the teaser link. If empty, "View details" is used.'];
 $GLOBALS['TL_LANG']['tl_menu_card']['sorting'] = ['Sorting', 'Order within the card type (ascending)'];
 
 $GLOBALS['TL_LANG']['tl_menu_card']['edit'] = ['Edit', 'Edit card ID %s'];

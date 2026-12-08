@@ -22,7 +22,5 @@ services:
     DiamondsNetwork\MenuCardBundle\Renderer\MenuCardListBuilder:
         arguments:
             $connection: '@database_connection'
-            $framework: '@contao.framework'
-            $urlGenerator: '@contao.routing.content_url_generator'
             $studio: '@contao.image.studio'
             $defaultLanguage: '%menu_card.default_language%'

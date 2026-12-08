@@ -69,7 +69,7 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
     ],
 
     'palettes' => [
-        'default' => '{title_legend},title,alias,description;{type_legend},type;{image_legend},singleSRC;{validity_legend},validFrom,validUntil;{publish_legend},published,start,stop;{sorting_legend},sorting',
+        'default' => '{title_legend},title,alias,description;{type_legend},type;{image_legend},singleSRC;{validity_legend},validFrom,validUntil;{link_legend},linkUrl,linkText;{publish_legend},published,start,stop;{sorting_legend},sorting',
     ],
 
     'fields' => [
@@ -114,6 +114,19 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
             'eval'      => ['fieldType' => 'radio', 'filesOnly' => true, 'extensions' => 'jpg,jpeg,png,svg,webp', 'tl_class' => 'clr'],
             'sql'       => ['type' => 'binary', 'length' => 16, 'fixed' => true, 'notnull' => false],
         ],
+        // Free link target (page, article, file, external URL, ...) shown as link below the teaser
+        'linkUrl' => [
+            'search'    => true,
+            'inputType' => 'text',
+            'eval'      => ['rgxp' => 'url', 'decodeEntities' => true, 'maxlength' => 2048, 'dcaPicker' => true, 'tl_class' => 'w50 wizard'],
+            'sql'       => ['type' => 'text', 'notnull' => false],
+        ],
+        'linkText' => [
+            'search'    => true,
+            'inputType' => 'text',
+            'eval'      => ['maxlength' => 255, 'tl_class' => 'w50'],
+            'sql'       => ['type' => 'string', 'length' => 255, 'default' => ''],
+        ],
         // Free text shown on the page (e.g. "ab 1. März 2027"), NOT used for scheduling
         'validFrom' => [
             'search'    => true,
@@ -127,7 +140,7 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
             'eval'      => ['maxlength' => 255, 'tl_class' => 'w50'],
             'sql'       => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
-        // Standard Contao scheduled display: published + start/stop (date and time)
+        // Standard Contao scheduled display of the teaser (the card in the card list): published + start/stop
         'published' => [
             'toggle' => true,
             'filter' => true,

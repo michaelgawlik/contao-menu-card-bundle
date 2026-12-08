@@ -4,15 +4,11 @@ declare(strict_types=1);
 
 namespace DiamondsNetwork\MenuCardBundle\Renderer;
 
-use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\CoreBundle\Image\Studio\Studio;
-use Contao\CoreBundle\Routing\ContentUrlGenerator;
-use Contao\PageModel;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Exception\ExceptionInterface;
 
 /**
  * Builds the template data for a list of published menu cards of one card type.
@@ -22,8 +18,6 @@ class MenuCardListBuilder
 {
     public function __construct(
         private readonly Connection $connection,
-        private readonly ContaoFramework $framework,
-        private readonly ContentUrlGenerator $urlGenerator,
         private readonly Studio $studio,
         private readonly string $defaultLanguage,
     ) {
@@ -35,7 +29,7 @@ class MenuCardListBuilder
      * "max_age" is the number of seconds until the visible set of cards changes
      * by itself (a card starts or stops being displayed), or null if it never does.
      */
-    public function build(int $cardTypeId, string $locale, int $detailPageId = 0, mixed $imageSize = null): array
+    public function build(int $cardTypeId, string $locale, mixed $imageSize = null): array
     {
         if ($cardTypeId < 1) {
             return ['cards' => [], 'max_age' => null];
@@ -74,9 +68,6 @@ class MenuCardListBuilder
         }
 
         $translations = $this->loadTranslations(array_column($visible, 'id'), $language);
-        $detailPage = $detailPageId > 0
-            ? $this->framework->getAdapter(PageModel::class)->findPublishedById($detailPageId)
-            : null;
 
         $cards = [];
 
@@ -91,7 +82,8 @@ class MenuCardListBuilder
                 'valid_from' => (string) $row['validFrom'],
                 'valid_until' => (string) $row['validUntil'],
                 'figure' => $this->buildFigure($row['singleSRC'], $imageSize),
-                'url' => $this->buildUrl($detailPage, (string) $row['alias']),
+                'link_url' => $this->pick($translation['linkUrl'] ?? null, $row['linkUrl']),
+                'link_text' => $this->pick($translation['linkText'] ?? null, $row['linkText']),
             ];
         }
 
@@ -118,7 +110,7 @@ class MenuCardListBuilder
     /**
      * @param list<int|string> $cardIds
      *
-     * @return array<int, array{title: string, description: string|null}>
+     * @return array<int, array{title: string, description: string|null, linkUrl: string|null, linkText: string|null}>
      */
     private function loadTranslations(array $cardIds, string $language): array
     {
@@ -127,7 +119,7 @@ class MenuCardListBuilder
         }
 
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT pid, title, description FROM tl_menu_card_translation WHERE language = ? AND pid IN (?)',
+            'SELECT pid, title, description, linkUrl, linkText FROM tl_menu_card_translation WHERE language = ? AND pid IN (?)',
             [$language, array_map('intval', $cardIds)],
             [ParameterType::STRING, ArrayParameterType::INTEGER],
         );
@@ -153,19 +145,6 @@ class MenuCardListBuilder
             ->setSize($imageSize)
             ->buildIfResourceExists()
         ;
-    }
-
-    private function buildUrl(PageModel|null $detailPage, string $alias): string|null
-    {
-        if (null === $detailPage || '' === $alias) {
-            return null;
-        }
-
-        try {
-            return $this->urlGenerator->generate($detailPage, ['parameters' => '/'.$alias]);
-        } catch (ExceptionInterface) {
-            return null;
-        }
     }
 
     /**

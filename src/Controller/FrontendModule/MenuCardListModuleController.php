@@ -24,7 +24,6 @@ class MenuCardListModuleController extends AbstractFrontendModuleController
         $result = $this->builder->build(
             (int) $model->menuCardType,
             $request->getLocale(),
-            (int) $model->jumpTo,
             $model->imgSize,
         );
 

@@ -29,9 +29,10 @@
                             <p class="menu-card-list__description">{{ card.description|nl2br }}</p>
                         {% endif %}
 
-                        {% if card.url %}
+                        {% if card.link_url %}
+                            {% set link_text = card.link_text ?: 'MSC.menuCardDetails'|trans %}
                             <p class="menu-card-list__more">
-                                <a href="{{ card.url }}" class="menu-card-list__link" title="{{ 'MSC.menuCardDetails'|trans }}: {{ card.title }}">{{ 'MSC.menuCardDetails'|trans }}</a>
+                                <a href="{{ card.link_url|insert_tag }}" class="menu-card-list__link" title="{{ link_text }}: {{ card.title }}">{{ link_text }}</a>
                             </p>
                         {% endif %}
                     {% endblock %}

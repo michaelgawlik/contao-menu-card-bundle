@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Frontend module "menu_card_list": list of published cards of one card type
 $GLOBALS['TL_DCA']['tl_module']['palettes']['menu_card_list'] =
     '{title_legend},name,headline,type;'
-    .'{menu_card_legend},menuCardType,jumpTo,imgSize;'
+    .'{menu_card_legend},menuCardType,imgSize;'
     .'{template_legend:hide},customTpl;'
     .'{protected_legend:hide},protected;'
     .'{expert_legend:hide},guests,cssID';
