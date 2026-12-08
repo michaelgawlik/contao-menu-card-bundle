@@ -16,11 +16,23 @@ $GLOBALS['TL_DCA']['tl_content']['palettes']['menu_card_list'] =
 // Content element "menu_card_content": categories, items and prices of one selected card
 $GLOBALS['TL_DCA']['tl_content']['palettes']['menu_card_content'] =
     '{type_legend},type,headline;'
-    .'{menu_card_legend},menuCard,size;'
+    .'{menu_card_legend},menuCardSource,size;'
     .'{template_legend:hide},customTpl;'
     .'{protected_legend:hide},protected;'
     .'{expert_legend:hide},guests,cssID;'
     .'{invisible_legend:hide},invisible,start,stop';
+
+$GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'][] = 'menuCardSource';
+$GLOBALS['TL_DCA']['tl_content']['subpalettes']['menuCardSource_type'] = 'menuCardType';
+$GLOBALS['TL_DCA']['tl_content']['subpalettes']['menuCardSource_card'] = 'menuCard';
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['menuCardSource'] = [
+    'inputType' => 'select',
+    'options'   => ['type', 'card'],
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['menuCardSource_options'],
+    'eval'      => ['submitOnChange' => true, 'tl_class' => 'w50'],
+    'sql'       => ['type' => 'string', 'length' => 8, 'default' => 'type'],
+];
 
 $GLOBALS['TL_DCA']['tl_content']['fields']['menuCardType'] = [
     'inputType'  => 'select',

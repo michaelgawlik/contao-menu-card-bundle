@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace DiamondsNetwork\MenuCardBundle\Renderer;
 
 use Contao\StringUtil;
+use DiamondsNetwork\MenuCardBundle\Dca\CardCacheTags;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 /**
- * Builds the template data for the full content of one selected menu card:
- * categories, items (dishes/drinks), price variants, additives, allergens.
+ * Builds the template data for the full content of menu cards (either one selected
+ * card or all cards of a card type): categories, items (dishes/drinks), price variants, additives, allergens.
  * Shared by the content element and the frontend module.
  *
  * The content has its own publication state and display window on the card
@@ -19,6 +20,9 @@ use Doctrine\DBAL\Connection;
  */
 class MenuCardContentBuilder
 {
+    public const SOURCE_TYPE = 'type';
+    public const SOURCE_CARD = 'card';
+
     public function __construct(
         private readonly Connection $connection,
         private readonly FigureFactory $figures,
@@ -29,18 +33,20 @@ class MenuCardContentBuilder
     /**
      * @return array{cards: list<array<string, mixed>>, max_age: int|null, tags: list<string>}
      */
-    public function build(int $cardId, string $locale, mixed $imageSize = null): array
+    public function build(string $source, int $id, string $locale, mixed $imageSize = null): array
     {
-        if ($cardId < 1) {
+        if ($id < 1) {
             return ['cards' => [], 'max_age' => null, 'tags' => []];
         }
 
         $realNow = time();
         $language = $this->translations->normalize($locale);
 
+        // "card": exactly one selected card; "type": all cards of a card type (the display
+        // windows then decide which of them is shown right now)
         $cardRows = $this->connection->fetchAllAssociative(
-            'SELECT * FROM tl_menu_card WHERE id = ? AND contentPublished = 1',
-            [$cardId],
+            sprintf('SELECT * FROM tl_menu_card WHERE %s = ? AND contentPublished = 1 ORDER BY sorting, id', self::SOURCE_CARD === $source ? 'id' : 'type'),
+            [$id],
         );
 
         ['visible' => $cardRows, 'change_at' => $changeAt] = DisplayWindow::filter($cardRows, 'contentStart', 'contentStop', $realNow);
@@ -158,6 +164,7 @@ class MenuCardContentBuilder
         // Cache tags: saving a category, item or price also invalidates the card tag
         // (Contao adds the tags of all parent records), the master data has no parent.
         $tags = array_merge(
+            self::SOURCE_TYPE === $source ? [CardCacheTags::TABLE_TAG] : [],
             array_map(static fn (int $id): string => 'contao.db.tl_menu_card.'.$id, $cardIds),
             array_map(static fn (int $id): string => 'contao.db.tl_menu_additive.'.$id, array_keys($usedAdditiveIds)),
             array_map(static fn (int $id): string => 'contao.db.tl_menu_allergen.'.$id, array_keys($usedAllergenIds)),

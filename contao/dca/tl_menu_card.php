@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Contao\DataContainer;
 use Contao\DC_Table;
 use DiamondsNetwork\MenuCardBundle\Dca\AliasGenerator;
+use DiamondsNetwork\MenuCardBundle\Dca\CardCacheTags;
 use DiamondsNetwork\MenuCardBundle\Dca\CardRecordLabel;
 
 $GLOBALS['TL_DCA']['tl_menu_card'] = [
@@ -14,6 +15,9 @@ $GLOBALS['TL_DCA']['tl_menu_card'] = [
         'switchToEdit'     => true,
         'enableVersioning' => true,
         'markAsCopy'       => 'title',
+        'oninvalidate_cache_tags_callback' => [
+            [CardCacheTags::class, 'addTableTag'],
+        ],
         'sql' => [
             'keys' => [
                 'id'    => 'primary',

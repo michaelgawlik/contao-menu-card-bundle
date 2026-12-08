@@ -8,6 +8,7 @@ use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
+use DiamondsNetwork\MenuCardBundle\Dca\CardCacheTags;
 use DiamondsNetwork\MenuCardBundle\Renderer\DisplayWindow;
 use DiamondsNetwork\MenuCardBundle\Renderer\MenuCardListBuilder;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +31,7 @@ class MenuCardListElementController extends AbstractContentElementController
 
         $template->set('cards', $result['cards']);
 
-        $this->tagResponse(array_map(static fn (array $card): string => 'contao.db.tl_menu_card.'.$card['id'], $result['cards']));
+        $this->tagResponse([CardCacheTags::TABLE_TAG, ...array_map(static fn (array $card): string => 'contao.db.tl_menu_card.'.$card['id'], $result['cards'])]);
 
         $response = $template->getResponse();
 

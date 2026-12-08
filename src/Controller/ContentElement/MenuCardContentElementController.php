@@ -22,8 +22,11 @@ class MenuCardContentElementController extends AbstractContentElementController
 
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
+        $source = MenuCardContentBuilder::SOURCE_CARD === $model->menuCardSource ? MenuCardContentBuilder::SOURCE_CARD : MenuCardContentBuilder::SOURCE_TYPE;
+
         $result = $this->builder->build(
-            (int) $model->menuCard,
+            $source,
+            (int) (MenuCardContentBuilder::SOURCE_CARD === $source ? $model->menuCard : $model->menuCardType),
             $request->getLocale(),
             $model->size,
         );
