@@ -12,4 +12,9 @@ services:
         resource: '../src/'
         exclude:
             - '../src/ContaoManager/'
+            - '../src/DependencyInjection/'
             - '../src/Model/'
+            # Static DCA callback helpers: Contao instantiates these itself via
+            # System::importStatic(), which fails if the class is also (removed) service.
+            - '../src/Dca/'
+            - '../src/MenuCardBundle.php'
