@@ -1,0 +1,38 @@
+{% trans_default_domain 'contao_default' %}
+{% use '@Contao/component/_figure.html.twig' %}
+
+{# Shared by content_element/menu_card_list and frontend_module/menu_card_list.
+   Override this file in your project's templates/component/ folder to restyle both. #}
+{% if cards %}
+    <ul class="menu-card-list">
+        {% for card in cards %}
+            <li class="menu-card-list__item">
+                {% if card.figure %}
+                    <div class="menu-card-list__image">
+                        {% with {figure: card.figure} %}{{ block('figure_component') }}{% endwith %}
+                    </div>
+                {% endif %}
+
+                <h3 class="menu-card-list__title">{{ card.title }}</h3>
+
+                {% if card.valid_from or card.valid_until %}
+                    <p class="menu-card-list__validity">
+                        {% if card.valid_from %}<span class="menu-card-list__valid-from">{{ card.valid_from }}</span>{% endif %}
+                        {% if card.valid_from and card.valid_until %} – {% endif %}
+                        {% if card.valid_until %}<span class="menu-card-list__valid-until">{{ card.valid_until }}</span>{% endif %}
+                    </p>
+                {% endif %}
+
+                {% if card.description %}
+                    <p class="menu-card-list__description">{{ card.description|nl2br }}</p>
+                {% endif %}
+
+                {% if card.url %}
+                    <p class="menu-card-list__more">
+                        <a href="{{ card.url }}" class="menu-card-list__link" title="{{ 'MSC.menuCardDetails'|trans }}: {{ card.title }}">{{ 'MSC.menuCardDetails'|trans }}</a>
+                    </p>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
